@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>一笔一画 · 照片成画</title>
-<meta name="description" content="上传一张本地照片，在浏览器里生成七层、严格串行的 SVG 笔触绘画过程。照片不会上传服务器。">
+<title>一笔一画 · 印象派照片成画</title>
+<meta name="description" content="上传一张本地照片，在浏览器里生成七层、严格串行的印象派碎笔过程：参考莫奈式短碎笔、叠色、点光与细轮廓接力。照片不会上传服务器。">
 <style>
 :root{
   --paper:#f8f4ec;
@@ -502,7 +502,7 @@ body[data-view="studio"] .toast{bottom:112px;}
   .now-facts b{font-size:10.5px;}
   .layers-card{padding:10px 9px 4px;}
   .layers-card .card-head{padding-bottom:6px;}
-  .layer-row{height:36px;}
+  .layer-row{height:31px;}
   .layer-row .layer-short{display:none;}
   .layer-no{width:23px;height:23px;}
   .layer-title{font-size:15px;}
@@ -621,9 +621,9 @@ body[data-view="studio"] .toast{bottom:112px;}
     <div class="brand-copy">
       <div class="brand-row">
         <h1>一笔一画</h1>
-        <span class="brand-en">PHOTO STUDIO / LOCAL</span>
+        <span class="brand-en">IMPRESSIONIST / LOCAL</span>
       </div>
-      <p class="brand-sub">上传一张照片，从白纸开始一笔一笔重画。</p>
+      <p class="brand-sub">把照片重画成莫奈式碎笔与叠色。</p>
     </div>
   </div>
   <div class="top-actions">
@@ -649,7 +649,7 @@ body[data-view="studio"] .toast{bottom:112px;}
   <section class="upload-copy">
     <span class="eyebrow">PHOTO → STROKES <em>本地生成</em></span>
     <h1>把一张照片，<br><em>一笔一笔</em>画出来。</h1>
-    <p class="lead">从手机或电脑选一张照片。浏览器会在本机完成色域划分、局部对比度提线与结构张量计算，再按七层顺序生成数千条 SVG 笔触，从白纸开始严格串行描出。</p>
+    <p class="lead">从手机或电脑选一张照片。浏览器会在本机拆解光色与结构，用短碎笔、叠色、点光和细轮廓分七层重画；颜色直接取自原图，从白纸开始严格串行描出。</p>
 
     <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="选择照片：点击、拖入或粘贴照片">
       <div class="dz-icon" aria-hidden="true">
@@ -672,17 +672,17 @@ body[data-view="studio"] .toast{bottom:112px;}
 
   <aside class="flow-card" aria-label="生成流程说明">
     <span class="eyebrow">从照片到成画 <em>HOW IT WORKS</em></span>
-    <h2>一次生成，<br>七层推进。</h2>
+    <h2>一次生成，<br>七层碎笔。</h2>
     <ol class="flow-steps">
       <li><span class="flow-no">01</span><div><b>亮度 × 饱和度分区</b><small>Rec.709 亮度与 HSV 饱和度分出 12 个色域</small></div></li>
-      <li><span class="flow-no">02</span><div><b>按局部对比度提线</b><small>Sobel 梯度 + 非极大值抑制，只留下边缘脊线</small></div></li>
-      <li><span class="flow-no">03</span><div><b>结构张量定方向</b><small>四个尺度估计等照度线切向，决定每一笔的走向</small></div></li>
-      <li><span class="flow-no">04</span><div><b>原图逐点取色</b><small>每笔只在锚点双线性采样一次，没有调色板</small></div></li>
-      <li><span class="flow-no">05</span><div><b>七层由粗到细</b><small>每完成一层，立刻渲染一张“原图 | 累计绘制”对比图</small></div></li>
+      <li><span class="flow-no">02</span><div><b>光色与轮廓定位</b><small>Sobel + 局部对比度；连续边缘用短细笔接力，不拖长线</small></div></li>
+      <li><span class="flow-no">03</span><div><b>结构张量定碎笔方向</b><small>大尺度定流向，小尺度定转折；碎笔顺势又保持抖动</small></div></li>
+      <li><span class="flow-no">04</span><div><b>原图逐点取色</b><small>每笔在锚点取原色；碎笔优先挑局部更亮、更暗或更鲜的落点</small></div></li>
+      <li><span class="flow-no">05</span><div><b>七层由铺色到细轮廓</b><small>每完成一层，立刻渲染一张“原图 | 累计绘制”对比图</small></div></li>
       <li><span class="flow-no">06</span><div><b>严格串行播放</b><small>SVG path 带开始时间与时长，任意时刻只有一笔在画</small></div></li>
     </ol>
     <div class="flow-foot">
-      <span>SVG path</span><span>严格串行</span><span>每层对比图</span><span>可保存 PNG</span>
+      <span>莫奈式碎笔</span><span>SVG path</span><span>严格串行</span><span>每层对比图</span><span>可保存 PNG</span>
     </div>
   </aside>
 </main>
@@ -720,7 +720,7 @@ body[data-view="studio"] .toast{bottom:112px;}
 
     <aside class="gen-steps card" aria-label="生成步骤">
       <ol id="genStepList"></ol>
-      <p class="gen-note">人物、手部等细小区域会自动提高短笔触密度；整幅画只使用 SVG path 描边，不用圆、椭圆或弧线拼五官。</p>
+      <p class="gen-note">以短碎笔、叠色、点光和细轮廓接力为主：肤色、手部与细小区域会自动提高落笔密度；整幅画只使用 SVG path 描边，不用圆、椭圆或弧线拼五官。</p>
     </aside>
   </div>
 </main>
@@ -736,7 +736,7 @@ body[data-view="studio"] .toast{bottom:112px;}
       <div class="paper" id="paper">
         <svg id="painting" viewBox="0 0 1280 1707" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="artTitle artDesc">
           <title id="artTitle">逐笔生成的绘画</title>
-          <desc id="artDesc">由算法从上传照片取色、按结构张量定向、严格串行绘制的 SVG 笔触画。</desc>
+          <desc id="artDesc">由算法从上传照片取色、沿结构张量定向，用莫奈式碎笔、叠色与细轮廓严格串行绘制的 SVG 画。</desc>
           <rect id="artBackground" x="0" y="0" width="1280" height="1707" fill="#ffffff"/>
           <g id="art" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
         </svg>
@@ -883,13 +883,13 @@ const MIN_DUR = [.13, .075, .055, .050, .040, .030, .030];
 const MAX_DUR = [.42, .28, .24, .21, .17, .13, .11];
 
 const LAYER_DEFS = [
-  {name:"粗坯", en:"Ground wash", short:"亮度 × 饱和度分区，大笔铺满白纸", desc:"宽笔沿粗结构张量铺底", comparison:"亮度 / 饱和度 12 色域 · 宽笔铺底"},
-  {name:"色块", en:"Colour masses", short:"中号笔触校正明暗与色温", desc:"中号笔触压住大色块", comparison:"逐格取原图中心色 · 中号笔触"},
-  {name:"体块", en:"Planes & forms", short:"结构张量定向，压实主体体块", desc:"中笔触交代体块", comparison:"局部对比度选点 · 中笔触交代体块"},
-  {name:"勾线", en:"Contour lines", short:"局部对比度提线，沿边缘追踪", desc:"Sobel + 非极大值抑制提线", comparison:"Sobel 提线 · 沿脊线与切向追踪"},
-  {name:"细描", en:"Fine detail", short:"细笔补云层、窗格、人物与水面纹理", desc:"细笔触密铺高细节区域", comparison:"残差引导选点 · 细笔补纹理"},
-  {name:"微笔", en:"Micro accents", short:"密集短笔触收束高光、倒影与最细处", desc:"密集短笔触 + 肤色候选区加密", comparison:"密集短笔触 · 高光点睛 · 肤色候选区加密"},
-  {name:"收束", en:"Finish", short:"按残差补色，把画面收拢成一张画", desc:"残差定位偏色处，补色收束", comparison:"残差图定位偏色处 · 短促笔触收束"}
+  {name:"粗坯", en:"Ground wash", short:"宽松大笔铺出明暗与冷暖，保留纸面呼吸", desc:"大笔松动铺底，不把颜色涂死", comparison:"12 色域 · 宽松大笔 · 保留底层"},
+  {name:"色块", en:"Colour masses", short:"中号碎色压住大色块，让相邻颜色并置", desc:"冷暖并置，不把颜色调匀", comparison:"逐格取原色 · 冷暖并置"},
+  {name:"光色", en:"Light & planes", short:"沿结构张量铺出受光面与背光面", desc:"用光色碎笔交代体块", comparison:"局部光色选点 · 碎笔交代体块"},
+  {name:"碎笔", en:"Broken dabs", short:"强边缘用短细笔接力成轮廓，不拖长线", desc:"短细轮廓笔接力，勾出物像", comparison:"边缘 NMS + 支持度 · 短细笔接力成轮廓"},
+  {name:"叠色", en:"Layered colour", short:"叠入冷暖不同的短笔，靠并置成色", desc:"残差引导选点 · 叠色并置", comparison:"残差定位 · 冷暖叠色并置"},
+  {name:"点光", en:"Impasto lights", short:"高光、云边、水面与肤色处点入细碎笔", desc:"亮部厚笔与细碎细节", comparison:"高光 / 水面 / 肤色 · 细碎笔点光"},
+  {name:"收束", en:"Harmonise", short:"残差补色，最后以细轮廓笔收边", desc:"残差补色 + 细轮廓收边", comparison:"残差补色 · 细轮廓最后收边"}
 ];
 
 /* ---------- 小工具 ---------- */
@@ -1201,6 +1201,13 @@ async function buildFeatures(pixels, W, H, geom, stage){
   for (let i = 0; i < N; i++){
     if (nms[i]) edgeScore[i] = magNorm[i] * (.35 + .65 * coh1[i]) * (.52 + .48 * lcNorm[i]);
   }
+  // 边缘支持度：区分能连成物象轮廓的连续脊线与孤立噪点。
+  const nmsF = new Float32Array(N);
+  for (let i = 0; i < N; i++) nmsF[i] = nms[i] ? 1 : 0;
+  const supportR = Math.max(1, Math.round(2.2 * geom));
+  const supportTmp = new Float32Array(N), nmsSupport = new Float32Array(N);
+  boxBlurH(nmsF, supportTmp, W, H, supportR);
+  boxBlurV(supportTmp, nmsSupport, W, H, supportR);
 
   await stage("识别肤色 / 手部候选细节区", 0.82);
   const skinMask = new Float32Array(N);
@@ -1225,7 +1232,7 @@ async function buildFeatures(pixels, W, H, geom, stage){
     width: W, height: H, N, geom, countScale: areaScale, pixels,
     luma, sat, region, gx, gy, mag,
     magNorm, lcNorm, edNorm, hpNorm, detail, microDetail,
-    nms, edgeScore, skinDensity, fields
+    nms, edgeScore, nmsSupport, skinDensity, fields
   };
 }
 
@@ -1290,6 +1297,41 @@ function makeStroke(f, x, y, theta, length, width, opacity, sigma, follow, step,
 function toneScale(f, i){
   const lb = Math.floor(f.region[i] / 3), sb = f.region[i] % 3;
   return TONE_WIDTH[lb] * SAT_WIDTH[sb];
+}
+/* 莫奈式碎笔：方向不画成机械平行，而是围着结构张量“抖动”。 */
+function dabAngle(f, ii, sigma, rng, jitter, wildChance){
+  const field = f.fields[String(sigma)];
+  const coh = field.coh[ii];
+  const loose = 1 - clamp(coh / .36, 0, 1);
+  let theta = field.angle[ii] + randn(rng) * (jitter + loose * .20);
+  if (rng() < wildChance * (.35 + loose)) theta += (rng() < .5 ? -1 : 1) * (.55 + .35 * rng());
+  return theta;
+}
+/* 从同一块原图里挑一个更亮、更暗或更鲜的锚点，用它的原色落笔。
+   只是在原图内换取样点，不引入调色板、不叠加自创颜色。 */
+function accentPoint(f, c, rng, mode, radius){
+  const W = f.width, H = f.height;
+  let bx = c.x, by = c.y, best = -Infinity, bi = 0;
+  for (let k = 0; k < 6; k++){
+    const ang = rng() * Math.PI * 2, rad = Math.sqrt(rng()) * radius;
+    const x = clamp(c.x + Math.cos(ang) * rad, 0, W - 1);
+    const y = clamp(c.y + Math.sin(ang) * rad, 0, H - 1);
+    const ii = clamp(Math.round(y), 0, H - 1) * W + clamp(Math.round(x), 0, W - 1);
+    let sc;
+    if (mode === "chroma") sc = f.sat[ii] + .18 * f.detail[ii];
+    else if (mode === "light") sc = f.luma[ii] + .24 * f.sat[ii] + .12 * f.detail[ii];
+    else if (mode === "dark") sc = (1 - f.luma[ii]) + .18 * f.sat[ii] + .12 * f.detail[ii];
+    else sc = f.microDetail[ii];
+    if (sc > best){ best = sc; bx = x; by = y; bi = ii; }
+  }
+  return {x: bx, y: by, region: f.region[bi]};
+}
+function pickAccent(f, c, rng, radius, pChroma, pLight, pDark){
+  const r = rng();
+  if (r < pChroma) return accentPoint(f, c, rng, "chroma", radius);
+  if (r < pChroma + pLight) return accentPoint(f, c, rng, "light", radius * .9);
+  if (r < pChroma + pLight + pDark) return accentPoint(f, c, rng, "dark", radius * .9);
+  return c;
 }
 
 /* ---------- 采样与分层配额 ---------- */
@@ -1391,43 +1433,48 @@ function stratifiedPick(cands, nSelect, rng, sharePower, activityPower, jitter){
 
 /* ---------- 各层构建 ---------- */
 function buildLayer0(f, rng){
-  const s = gridSpec(f.width, f.height, f.geom, 64, 68, .55, .14);
+  const s = gridSpec(f.width, f.height, f.geom, 54, 59, .55, .20);
   const pts = gridPoints(f, s.nx, s.ny, s.mx, s.my, s.jx, s.jy, rng, true);
-  const out = [], angle = f.fields["12"].angle, g = f.geom;
+  const out = [], g = f.geom;
   for (const [x, y] of pts){
     const xi = clamp(Math.round(x), 0, f.width - 1), yi = clamp(Math.round(y), 0, f.height - 1), ii = yi * f.width + xi;
     const scale = toneScale(f, ii);
-    const theta = angle[ii] + randn(rng) * .09;
-    out.push(makeStroke(f, x, y, theta, 262 * g * (.86 + .28 * rng()), 78 * g * scale * (.94 + .13 * rng()), .94 + .045 * rng(), 12, .55, 15 * g, .028, rng, 0));
+    const theta = dabAngle(f, ii, 12, rng, .18, .04);
+    out.push(makeStroke(f, x, y, theta, 178 * g * (.82 + .36 * rng()), 68 * g * scale * (.92 + .16 * rng()), .88 + .08 * rng(), 12, .36, 12 * g, .065, rng, 0));
   }
   return out;
 }
 function buildLayer1(f, rng){
-  const s = gridSpec(f.width, f.height, f.geom, 49.4, 53.5, .45, .22);
+  const s = gridSpec(f.width, f.height, f.geom, 42, 46, .45, .28);
   const pts = gridPoints(f, s.nx, s.ny, s.mx, s.my, s.jx, s.jy, rng, true);
-  const out = [], angle = f.fields["6.5"].angle, g = f.geom;
-  for (const [x, y] of pts){
+  const out = [], g = f.geom;
+  for (const [gx, gy] of pts){
+    const c = pickAccent(f, {x: gx, y: gy}, rng, 4.8 * g, .12, .14, .08);
+    const x = c.x, y = c.y;
     const xi = clamp(Math.round(x), 0, f.width - 1), yi = clamp(Math.round(y), 0, f.height - 1), ii = yi * f.width + xi;
     const scale = toneScale(f, ii);
-    const theta = angle[ii] + randn(rng) * .12;
-    out.push(makeStroke(f, x, y, theta, 106 * g * (.84 + .32 * rng()), 43 * g * scale * (.91 + .17 * rng()), .83 + .12 * rng(), 6.5, .68, 10 * g, .04, rng, 1));
+    const theta = dabAngle(f, ii, 6.5, rng, .21, .06);
+    out.push(makeStroke(f, x, y, theta, 62 * g * (.80 + .40 * rng()), 34 * g * scale * (.84 + .30 * rng()), .84 + .11 * rng(), 6.5, .42, 7.4 * g, .075, rng, 1));
   }
   return out;
 }
 function buildLayer2(f, rng){
-  const N = f.N, scoreMap = new Float32Array(N), coh = f.fields["3.2"].coh;
-  for (let i = 0; i < N; i++) scoreMap[i] = .78 * f.detail[i] + .22 * coh[i];
-  const spec = gridSpec(f.width, f.height, f.geom, 35.9, 40.0, .34, .28);
+  const N = f.N, scoreMap = new Float32Array(N), g = f.geom;
+  for (let i = 0; i < N; i++) scoreMap[i] = .44 * f.detail[i] + .27 * f.sat[i] + .17 * f.lcNorm[i] + .12 * f.microDetail[i];
+  const spec = gridSpec(f.width, f.height, g, 29, 32, .34, .32);
   const cands = candidatesFromGrid(f, spec, rng, scoreMap);
-  const target = Math.max(1, Math.min(cands.length, Math.round(1120 * f.countScale)));
-  const chosen = stratifiedPick(cands, target, rng, .92, .55, .055);
+  const target = Math.max(1, Math.min(cands.length, Math.round(1450 * f.countScale)));
+  const chosen = stratifiedPick(cands, target, rng, .90, .58, .060);
   shuffle(chosen, rng);
-  const out = [], angle = f.fields["3.2"].angle, g = f.geom;
-  for (const c of chosen){
+  const out = [];
+  for (const c0 of chosen){
+    const c = pickAccent(f, c0, rng, 5.4 * g, .36, .20, .12);
     const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
     const scale = toneScale(f, ii);
-    const theta = angle[ii] + randn(rng) * .10;
-    out.push(makeStroke(f, c.x, c.y, theta, 73 * g * (.82 + .36 * rng()), 23.5 * g * (.55 + .45 * scale) * (.84 + .31 * rng()), .78 + .14 * rng(), 3.2, .80, 7 * g, .045, rng, 2));
+    const theta = dabAngle(f, ii, 6.5, rng, .24, .13);
+    const length = (36 + 22 * rng()) * g * (.84 + .30 * rng());
+    const width = (22 + 11 * rng()) * g * scale * (.88 + .22 * rng());
+    out.push(makeStroke(f, c.x, c.y, theta, length, width, .88 + .10 * rng(), 6.5, .36, 4.6 * g, .090, rng, 2));
   }
   return out;
 }
@@ -1457,39 +1504,107 @@ function edgeCandidates(f, rng){
   }
   return out;
 }
+function contourCandidates(f){
+  const W = f.width, H = f.height, N = f.N, support = f.nmsSupport;
+  if (!support) return [];
+  const cw = Math.max(4, Math.round(16 * f.geom)), ch = Math.max(4, Math.round(18 * f.geom));
+  const stride = Math.max(1, Math.floor(N / 30000));
+  const vals = [];
+  for (let i = 0; i < N; i += stride){
+    if (f.nms[i] && support[i] >= .05) vals.push(f.edgeScore[i]);
+  }
+  if (!vals.length) return [];
+  vals.sort((a, b) => a - b);
+  const baseThresh = quantileSorted(vals, .35);
+  const coh = f.fields["3.2"].coh;
+  const out = [];
+  for (let y0 = 0; y0 < H; y0 += ch){
+    const y1 = Math.min(H, y0 + ch);
+    for (let x0 = 0; x0 < W; x0 += cw){
+      const x1 = Math.min(W, x0 + cw);
+      let best = 0, bx = 0, by = 0, bii = 0;
+      for (let y = y0; y < y1; y++){
+        const row = y * W;
+        for (let x = x0; x < x1; x++){
+          const ii = row + x;
+          if (!f.nms[ii]) continue;
+          const sp = support[ii];
+          if (sp < .05) continue;
+          const es = f.edgeScore[ii];
+          if (es < baseThresh) continue;
+          if (coh[ii] < .02) continue;
+          const v = es * (.55 + .45 * Math.min(1, sp / .14)) * (.55 + .45 * coh[ii]);
+          if (v > best){ best = v; bx = x; by = y; bii = ii; }
+        }
+      }
+      if (best > 0) out.push({x: bx, y: by, ii: bii, region: f.region[bii], score: best});
+    }
+  }
+  return out;
+}
+/* 细笔接力：沿连续边缘只落短细轮廓笔，并用边缘暗侧的原色勾出形象。 */
+function fineContourStrokes(f, rng, totalCount, layerIndex){
+  if (totalCount <= 0) return [];
+  const cands = contourCandidates(f);
+  if (!cands.length) return [];
+  const chosen = stratifiedPick(cands, Math.min(totalCount, cands.length), rng, .90, .44, .040);
+  shuffle(chosen, rng);
+  const hi = Math.max(1e-8, sampledQuantilesArray(cands.map(c => c.score), [.90])[0]);
+  const W = f.width, H = f.height, g = f.geom, out = [];
+  for (const c of chosen){
+    const ii = c.ii;
+    const gx = f.gx[ii], gy = f.gy[ii], mag = Math.hypot(gx, gy);
+    let ax = c.x, ay = c.y;
+    if (mag > 1e-5){
+      const off = Math.max(.65, 1.15 * g);
+      ax = clamp(c.x - gx / mag * off, 0, W - 1);
+      ay = clamp(c.y - gy / mag * off, 0, H - 1);
+    }
+    const xi = clamp(Math.round(ax), 0, W - 1), yi = clamp(Math.round(ay), 0, H - 1), ai = yi * W + xi;
+    const strength = clamp(c.score / hi, 0, 1);
+    const theta = dabAngle(f, ai, 3.2, rng, .06, .01);
+    const width = (3.1 + 1.8 * strength) * g * (.88 + .22 * rng());
+    const length = (22 + 20 * strength) * g * (.82 + .32 * rng());
+    out.push(makeStroke(f, ax, ay, theta, length, width, .92 + .05 * rng(), 3.2, .88, 2.4 * g, .025, rng, layerIndex));
+  }
+  return out;
+}
 function buildLayer3(f, rng){
   const cands = edgeCandidates(f, rng);
-  const target = Math.max(1, Math.min(cands.length, Math.round(1050 * f.countScale)));
-  const chosen = stratifiedPick(cands, target, rng, .90, .38, .045);
+  const target = Math.max(1, Math.min(cands.length, Math.round(1450 * f.countScale)));
+  const chosen = stratifiedPick(cands, target, rng, .90, .42, .055);
   shuffle(chosen, rng);
-  const out = [], angle = f.fields["3.2"].angle, coh = f.fields["3.2"].coh, g = f.geom;
+  const out = [], coh = f.fields["3.2"].coh, g = f.geom;
   const scores = cands.map(c => c.score);
   const hi = Math.max(1e-8, sampledQuantilesArray(scores, [.92])[0]);
   for (const c of chosen){
     const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
-    if (coh[ii] < .045) continue;
+    if (coh[ii] < .02) continue;
     const strength = clamp(c.score / hi, 0, 1);
-    const theta = angle[ii] + randn(rng) * .05;
-    const width = (3.2 + 3.9 * (.35 + .65 * strength) * (.88 + .22 * rng())) * g;
-    const length = (52 + 48 * strength) * g * (.82 + .30 * rng());
-    out.push(makeStroke(f, c.x, c.y, theta, length, width, .84 + .13 * rng(), 3.2, .92, 4 * g, .025, rng, 3));
+    const theta = dabAngle(f, ii, 3.2, rng, .20, .08);
+    const width = (11.5 + 6.5 * (.35 + .65 * strength)) * g * (.88 + .24 * rng());
+    const length = (24 + 18 * strength) * g * (.82 + .34 * rng());
+    out.push(makeStroke(f, c.x, c.y, theta, length, width, .90 + .08 * rng(), 3.2, .48, 3.0 * g, .090, rng, 3));
   }
-  return out;
+  return out.concat(fineContourStrokes(f, rng, Math.round(850 * f.countScale), 3));
 }
 function buildLayer4(f, rng, residual){
-  const N = f.N, scoreMap = new Float32Array(N);
-  for (let i = 0; i < N; i++) scoreMap[i] = .52 * (.82 * f.detail[i] + .18 * f.lcNorm[i]) + .48 * residual[i];
-  const spec = gridSpec(f.width, f.height, f.geom, 27.5, 29.6, .40, .36);
+  const N = f.N, scoreMap = new Float32Array(N), g = f.geom;
+  for (let i = 0; i < N; i++) scoreMap[i] = .38 * residual[i] + .34 * f.detail[i] + .28 * f.sat[i];
+  const spec = gridSpec(f.width, f.height, g, 23, 25, .40, .34);
   const cands = candidatesFromGrid(f, spec, rng, scoreMap);
-  const target = Math.max(1, Math.min(cands.length, Math.round(1900 * f.countScale)));
-  const chosen = stratifiedPick(cands, target, rng, .88, .62, .045);
+  const target = Math.max(1, Math.min(cands.length, Math.round(2300 * f.countScale)));
+  const chosen = stratifiedPick(cands, target, rng, .88, .64, .050);
   shuffle(chosen, rng);
-  const out = [], angle = f.fields["3.2"].angle, g = f.geom;
-  for (const c of chosen){
+  const out = [];
+  for (const c0 of chosen){
+    const c = pickAccent(f, c0, rng, 4.2 * g, .42, .22, .14);
     const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
     const scale = toneScale(f, ii);
-    const theta = angle[ii] + randn(rng) * .12;
-    out.push(makeStroke(f, c.x, c.y, theta, 38 * g * (.78 + .44 * rng()), 9.4 * g * (.6 + .4 * scale) * (.82 + .38 * rng()), .82 + .14 * rng(), 3.2, .84, 4 * g, .045, rng, 4));
+    const theta = dabAngle(f, ii, 3.2, rng, .26, .14);
+    const length = (17 + 13 * rng()) * g * (.82 + .36 * rng());
+    const width = (10 + 5 * rng()) * g * scale * (.86 + .28 * rng());
+    out.push(makeStroke(f, c.x, c.y, theta, length, width, .90 + .09 * rng(), 3.2, .38, 2.6 * g, .090, rng, 4));
   }
   return out;
 }
@@ -1543,63 +1658,83 @@ function skinCandidates(f, rng, nSkin){
   return out;
 }
 function buildLayer5(f, rng, residual){
-  const N = f.N, scoreMap = new Float32Array(N);
-  for (let i = 0; i < N; i++) scoreMap[i] = .38 * f.microDetail[i] + .62 * residual[i];
-  const spec = gridSpec(f.width, f.height, f.geom, 11.4, 12.3, .35, .42);
+  const N = f.N, scoreMap = new Float32Array(N), g = f.geom;
+  for (let i = 0; i < N; i++) scoreMap[i] = .46 * residual[i] + .34 * f.microDetail[i] + .20 * f.sat[i];
+  const spec = gridSpec(f.width, f.height, g, 11.4, 12.3, .35, .42);
   const cands = candidatesFromGrid(f, spec, rng, scoreMap);
-  const target = Math.max(1, Math.min(cands.length, Math.round(3700 * f.countScale)));
-  const chosen = stratifiedPick(cands, target, rng, .84, .72, .035);
+  const target = Math.max(1, Math.min(cands.length, Math.round(3800 * f.countScale)));
+  const chosen = stratifiedPick(cands, target, rng, .84, .72, .040);
   const glints = glintCandidates(f, rng);
-  const nGlints = Math.min(glints.length, Math.round(160 * f.countScale));
+  const nGlints = Math.min(glints.length, Math.round(200 * f.countScale));
   const glintRanked = glints.map(c => ({c, key: c.score + randn(rng) * .02})).sort((a, b) => b.key - a.key);
   const gl = [];
   for (let i = 0; i < nGlints; i++) gl.push(glintRanked[i].c);
-  const nSkin = Math.round(280 * f.countScale);
+  const nSkin = Math.round(480 * f.countScale);
   const sk = skinCandidates(f, rng, nSkin);
   const all = chosen.concat(gl, sk);
   shuffle(all, rng);
-  const out = [], angle = f.fields["3.2"].angle, g = f.geom;
-  for (const c of all){
+  const out = [];
+  for (const c0 of all){
+    let c = c0;
+    if (!c0.type) c = pickAccent(f, c0, rng, 3.6 * g, .32, .20, .12);
     const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
     const scale = toneScale(f, ii);
-    const theta = angle[ii] + randn(rng) * .14;
     let width, length, opacity, follow, step, noise;
-    if (c.type === "glint"){
-      width = (2.3 + 1.9 * rng()) * g; length = (9 + 10 * rng()) * g;
-      opacity = .88 + .10 * rng(); follow = .72; step = 2.8 * g; noise = .06;
-    } else if (c.type === "skin"){
-      width = 3.2 * g * (.85 + .30 * rng()); length = 15 * g * (.8 + .4 * rng());
-      opacity = .88 + .10 * rng(); follow = .8; step = 2.6 * g; noise = .05;
+    if (c0.type === "glint"){
+      width = (3.4 + 2.4 * rng()) * g; length = (9 + 9 * rng()) * g;
+      opacity = .92 + .06 * rng(); follow = .45; step = 2.3 * g; noise = .10;
+    } else if (c0.type === "skin"){
+      width = (3.6 + 2.2 * rng()) * g; length = (9 + 7 * rng()) * g;
+      opacity = .91 + .07 * rng(); follow = .60; step = 2.3 * g; noise = .09;
     } else {
-      width = 4.2 * g * (.62 + .38 * scale) * (.82 + .40 * rng()); length = 26 * g * (.76 + .48 * rng());
-      opacity = .86 + .12 * rng(); follow = .80; step = 3 * g; noise = .045;
+      width = (6.0 + 3.0 * rng()) * g * scale * (.88 + .20 * rng()); length = (12 + 9 * rng()) * g;
+      opacity = .90 + .09 * rng(); follow = .38; step = 2.4 * g; noise = .10;
     }
+    const theta = dabAngle(f, ii, 3.2, rng, c0.type === "skin" ? .22 : (c0.type === "glint" ? .24 : .28), c0.type === "skin" ? .08 : (c0.type === "glint" ? .10 : .16));
     out.push(makeStroke(f, c.x, c.y, theta, length, width, opacity, 3.2, follow, step, noise, rng, 5));
+  }
+  // 更细的一层细节笔：补足眼睑、窗格、波纹与远处碎影。
+  const fineScoreMap = new Float32Array(N);
+  for (let i = 0; i < N; i++) fineScoreMap[i] = .46 * residual[i] + .36 * f.microDetail[i] + .18 * f.sat[i];
+  const fineSpec = gridSpec(f.width, f.height, g, 7.4, 8.0, .32, .46);
+  const fineCands = candidatesFromGrid(f, fineSpec, rng, fineScoreMap);
+  const fineTarget = Math.max(1, Math.min(fineCands.length, Math.round(1200 * f.countScale)));
+  const fineChosen = stratifiedPick(fineCands, fineTarget, rng, .86, .70, .045);
+  shuffle(fineChosen, rng);
+  for (const c0 of fineChosen){
+    const c = pickAccent(f, c0, rng, 2.4 * g, .24, .18, .10);
+    const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
+    const scale = toneScale(f, ii);
+    const theta = dabAngle(f, ii, 3.2, rng, .25, .12);
+    const width = (3.0 + 2.0 * rng()) * g * scale * (.88 + .22 * rng());
+    const length = (8 + 7 * rng()) * g;
+    out.push(makeStroke(f, c.x, c.y, theta, length, width, .90 + .08 * rng(), 3.2, .44, 2.0 * g, .100, rng, 5));
   }
   return out;
 }
 function buildLayer6(f, rng, residual){
-  const N = f.N, scoreMap = new Float32Array(N);
-  for (let i = 0; i < N; i++) scoreMap[i] = .72 * residual[i] + .28 * f.microDetail[i];
-  const spec = gridSpec(f.width, f.height, f.geom, 14.8, 15.8, .40, .50);
+  const N = f.N, scoreMap = new Float32Array(N), g = f.geom;
+  for (let i = 0; i < N; i++) scoreMap[i] = .64 * residual[i] + .24 * f.microDetail[i] + .12 * f.sat[i];
+  const spec = gridSpec(f.width, f.height, g, 14.8, 15.8, .40, .50);
   const cands = candidatesFromGrid(f, spec, rng, scoreMap);
-  const target = Math.max(1, Math.min(cands.length, Math.round(2400 * f.countScale)));
-  const chosen = stratifiedPick(cands, target, rng, .78, .85, .035);
+  const target = Math.max(1, Math.min(cands.length, Math.round(2100 * f.countScale)));
+  const chosen = stratifiedPick(cands, target, rng, .80, .82, .040);
   shuffle(chosen, rng);
-  const out = [], angle = f.fields["3.2"].angle, g = f.geom;
-  for (const c of chosen){
+  const out = [];
+  for (const c0 of chosen){
+    const c = pickAccent(f, c0, rng, 4.0 * g, .30, .20, .14);
     const xi = clamp(Math.round(c.x), 0, f.width - 1), yi = clamp(Math.round(c.y), 0, f.height - 1), ii = yi * f.width + xi;
     const rr = residual[ii], md = f.microDetail[ii];
-    const theta = angle[ii] + randn(rng) * .13;
+    const theta = dabAngle(f, ii, 3.2, rng, .27, .12);
     let width, length;
     if (rr > .55 && md < .62){
-      width = (7 + 3 * rng()) * g; length = (26 + 16 * rng()) * g;
+      width = (8.2 + 3.0 * rng()) * g; length = (20 + 12 * rng()) * g;
     } else {
-      width = (4 + 2.2 * rng()) * g; length = (18 + 14 * rng()) * g;
+      width = (5.2 + 2.4 * rng()) * g; length = (11 + 9 * rng()) * g;
     }
-    out.push(makeStroke(f, c.x, c.y, theta, length, width, .86 + .11 * rng(), 3.2, .82, 3 * g, .04, rng, 6));
+    out.push(makeStroke(f, c.x, c.y, theta, length, width, .91 + .07 * rng(), 3.2, .42, 2.6 * g, .090, rng, 6));
   }
-  return out;
+  return out.concat(fineContourStrokes(f, rng, Math.round(800 * f.countScale), 6));
 }
 const LAYER_BUILDERS = [buildLayer0, buildLayer1, buildLayer2, buildLayer3, buildLayer4, buildLayer5, buildLayer6];
 
@@ -1738,6 +1873,7 @@ const { LAYER_DEFS } = Core;
 const REF_AREA = Core.REF_AREA;
 const SEED = Core.SEED;
 const SEGMENT_COLORS = ["#d6b690","#c3a573","#9ca981","#7e9477","#607d6b","#41665d","#b44a2c"];
+const LAYER_WORK_LABELS = ["铺底中","铺色中","铺光色","碎笔中","叠色中","点光中","收束中"];
 
 const $ = (s, root) => (root || document).querySelector(s);
 const $$ = (s, root) => Array.from((root || document).querySelectorAll(s));
@@ -1883,7 +2019,7 @@ function initGeneratingUI(fileName){
   els.genPainting.alt = "当前累计绘制";
   setGenHead("读取照片…", "正在解码，并准备本机工作画布");
   setGenProgress(0);
-  let html = '<li class="gen-step is-pending" data-step="0"><span class="g-no">00</span><div><b>分析照片</b><small>12 色域 · 局部对比度 · 4 尺度结构张量</small></div><span class="g-state">准备中</span></li>';
+  let html = '<li class="gen-step is-pending" data-step="0"><span class="g-no">00</span><div><b>分析照片</b><small>12 色域 · 光色与轮廓 · 4 尺度结构张量</small></div><span class="g-state">准备中</span></li>';
   for (let i = 0; i < LAYER_DEFS.length; i++){
     const L = LAYER_DEFS[i];
     html += '<li class="gen-step is-pending" data-step="' + (i + 1) + '"><span class="g-no">' + pad2(i + 1) + '</span><div><b>' + L.name + '</b><small>' + L.short + '</small></div><span class="g-state">待绘制</span></li>';
@@ -1967,7 +2103,7 @@ async function handleFile(file){
       if (token !== app.token) throw { cancelled: true };
     });
     if (token !== app.token) throw { cancelled: true };
-    setGenStep(0, "done", "完成", "12 色域 · 4 尺度结构张量");
+    setGenStep(0, "done", "完成", "12 色域 · 4 尺度结构张量 · 碎笔与细轮廓");
     setGenProgress((1 / 8) * 100);
 
     const layers = [], comparisons = [], paintSnapshots = [], meta = [];
@@ -1976,13 +2112,12 @@ async function handleFile(file){
       if (token !== app.token) throw { cancelled: true };
       const L = LAYER_DEFS[li];
       setGenHead("第 " + (li + 1) + " / 7 层 · " + L.name, L.comparison);
-      setGenStep(1 + li, "working", li >= 4 ? "补色中" : "生成中");
+      setGenStep(1 + li, "working", LAYER_WORK_LABELS[li] || "生成中");
       await Core.nextFrame();
       if (token !== app.token) throw { cancelled: true };
 
       let residual = null;
       if (li >= 4) residual = Core.computeResidual(paintCtx, features);
-      if (li >= 6) setGenStep(1 + li, "working", "收束中");
 
       const rng = Core.mulberry32(SEED + li * 97 + 11);
       const strokes = Core.LAYER_BUILDERS[li](features, rng, residual);
@@ -2029,7 +2164,7 @@ async function handleFile(file){
     setView("studio");
     fitPaper();
     requestAnimationFrame(fitPaper);
-    document.title = baseName + " · 一笔一画";
+    document.title = baseName + " · 印象派成画";
     if (!reduceMotion){
       clearTimeout(autoPlayTimer);
       autoPlayTimer = setTimeout(() => {
@@ -2053,7 +2188,7 @@ function buildStudioUI(job){
   META = job.meta;
   totalMs = job.totalMs;
   els.artTitle.textContent = job.baseName + " · 逐笔生成的绘画";
-  els.artDesc.textContent = "由算法从上传照片取色、按结构张量定向、严格串行绘制的 SVG 笔触画，共 " + fmtInt(job.totalCount) + " 笔。";
+  els.artDesc.textContent = "由算法从上传照片取色、沿结构张量定向，用莫奈式碎笔、叠色与细轮廓严格串行绘制的 SVG 画，共 " + fmtInt(job.totalCount) + " 笔。";
   els.painting.setAttribute("viewBox", "0 0 " + job.width + " " + job.height);
   els.artBackground.setAttribute("width", job.width);
   els.artBackground.setAttribute("height", job.height);
@@ -2441,7 +2576,7 @@ function buildReferenceModal(job){
   grid.appendChild(fig(job.sourcePreviewUrl, job.baseName + " 的原始照片", "原图", job.origW + " × " + job.origH + " 原图 · 画布 " + job.width + "×" + job.height));
   grid.appendChild(fig(job.finalPreviewUrl, job.baseName + " 的成画", "成画", fmtInt(N) + " 笔 · " + fmtTime(totalMs) + " · 严格串行"));
   els.modalBody.appendChild(grid);
-  els.modalFoot.innerHTML = "<b>生成方式：</b>原图按亮度与饱和度分为 12 个色域；用局部对比度与 Sobel 梯度提取线条，以非极大值抑制只留脊线；每一笔的方向由多尺度结构张量决定，颜色直接回查原图对应像素。所有画面内容都是 <b>SVG path</b> 描边，没有使用圆形、椭圆或弧线拼出五官。";
+  els.modalFoot.innerHTML = "<b>生成方式：</b>原图按亮度与饱和度分为 12 个色域；用 Sobel 梯度与局部对比度定位光色转折，以非极大值抑制和边缘支持度找出连续轮廓。轮廓由一串短细笔接力勾出，不拖长线；后几层再用更细的碎笔补云层、水面、肤色与五官细节。每一笔的方向由多尺度结构张量决定；碎笔优先选择邻近较亮、较暗或更鲜的原图像素作锚点，颜色仍直接回查该像素。所有画面内容都是 <b>SVG path</b> 描边，没有使用圆形、椭圆或弧线拼出五官。";
 }
 function buildProcessModal(job){
   setText(els.modalKicker, "PROCESS / 7 PASSES");
@@ -2511,7 +2646,7 @@ function resetToUpload(){
   els.genPainting.removeAttribute("src");
   setGenProgress(0, true);
   hideUploadError();
-  document.title = "一笔一画 · 照片成画";
+  document.title = "一笔一画 · 印象派照片成画";
   setView("upload");
 }
 
